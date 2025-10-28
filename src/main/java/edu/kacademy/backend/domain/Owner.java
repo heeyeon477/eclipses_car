@@ -1,4 +1,5 @@
 package edu.kacademy.backend.domain;
+
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
@@ -9,14 +10,45 @@ import java.util.List;
 
 @Entity
 public class Owner {
+	
 	@Id
 	@GeneratedValue(strategy = GenerationType.AUTO)
 	private Long ownerid;
+	
 	private String firstname, lastname;
+	
+	@ManyToMany(cascade=CascadeType.PERSIST)
+	@JoinTable(name="car_owner",joinColumns = 
+	        {
+	        @JoinColumn(name="ownerid") },
+	        inverseJoinColumns = 
+	        {
+	        @JoinColumn(name="id") }
+	)
+	private Set<Car> cars = new HashSet<Car>();
+	public Set<Car> getCars() {
+	    return cars;
+	}
+	public void setCars(Set<Car> cars) {
+	    this.cars = cars;
+	}
+
+	//gitgit uploads
+	
+	private Set<Car> cars = new HashSet<Car>();
+	/*public Set<Car> getCars() {
+		return cars;
+	}
+	public void setCars(Set<Car> cars) {
+		this.cars = cars;
+	}
+
 	
 	@OneToMany(cascade=CascadeType.ALL, mappedBy="owner")
 	private List<Car> cars;
+	*/
 	
+
 	public Owner() {
 	}
 	public Owner(String firstname, String lastname) {

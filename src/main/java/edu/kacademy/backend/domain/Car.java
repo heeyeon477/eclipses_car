@@ -21,7 +21,7 @@ public class Car {
    	private String registrationNumber;
     private int modelYear, price;
  
-    
+   
     @ManyToMany(mappedBy="cars")
     private Set<Owner> owners = new HashSet<Owner>();
     
@@ -31,7 +31,7 @@ public class Car {
     public void setOwners(Set<Owner> owners) {
     	this.owners = owners;
     }
-    
+   
     @ManyToOne(fetch=FetchType.LAZY)
     @JoinColumn(name="owner")
     private Owner owner;

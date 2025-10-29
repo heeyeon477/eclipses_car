@@ -4,9 +4,12 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
 import jakarta.persistence.CascadeType;
-import java.util.List;
+import java.util.Set;
+import java.util.HashSet;
 
 @Entity
 public class Owner {
@@ -16,7 +19,7 @@ public class Owner {
 	private Long ownerid;
 	
 	private String firstname, lastname;
-	
+	/*
 	@ManyToMany(cascade=CascadeType.PERSIST)
 	@JoinTable(name="car_owner",joinColumns = 
 	        {
@@ -25,18 +28,25 @@ public class Owner {
 	        {
 	        @JoinColumn(name="id") }
 	)
+	*/
+	@ManyToMany(cascade = CascadeType.PERSIST)
+	@JoinTable (
+		name = "car_owner",
+		joinColumns = @JoinColumn(name = "ownerid"),
+		inverseJoinColumns = @JoinColumn(name = "carid")
+	)
+		
 	private Set<Car> cars = new HashSet<Car>();
+	
+	/*
 	public Set<Car> getCars() {
 	    return cars;
 	}
 	public void setCars(Set<Car> cars) {
 	    this.cars = cars;
 	}
-
-	//gitgit uploads
 	
-	private Set<Car> cars = new HashSet<Car>();
-	/*public Set<Car> getCars() {
+	public Set<Car> getCars() {
 		return cars;
 	}
 	public void setCars(Set<Car> cars) {
@@ -72,10 +82,10 @@ public class Owner {
 		this.lastname = lastname;
 	}
 	
-	public List<Car> getCars() {
+	public Set<Car> getCars() {
 		return cars;
 	}
-	public void setCars(List<Car> cars) {
+	public void setCars(Set<Car> cars) {
 		this.cars = cars;
 	}
 	
